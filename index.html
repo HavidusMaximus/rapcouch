@@ -743,6 +743,17 @@
     color: var(--fg); text-align:center; text-transform:uppercase;
     text-wrap: balance;
   }
+  /* Pfeil: stupst alle paar Sekunden Richtung Code, dazwischen Ruhe */
+  #supportQrArrow{
+    width:28%; height:auto; display:block; fill:#F5BD16;
+    animation: supportNudge 5s ease-in-out infinite;
+  }
+  @keyframes supportNudge{
+    0%, 55%, 100%{ transform: translateY(0) scale(1); }
+    62%, 76%, 90%{ transform: translateY(18%) scale(1.25); }
+    69%, 83%{ transform: translateY(-14%) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce){ #supportQrArrow{ animation:none; } }
   #supportQrImg{
     width:100%; height:auto; display:block;
     background:#fff; border-radius:8px;
@@ -754,7 +765,7 @@
      überlappt. Schmale Fenster (Tablet/Handy) haben dort keinen Platz und
      behalten die Ecke unten rechts. */
   @media (min-width: 1100px){
-    :root{ --qr: clamp(72px, min(17vh, 19.5vw, calc((100vw - 780px) / 2 - 24px), calc((33vh - max(84px, 9vh)) / 1.35)), 234px); }
+    :root{ --qr: clamp(72px, min(17vh, 19.5vw, calc((100vw - 780px) / 2 - 24px), calc((40vh - max(84px, 9vh)) / 1.65)), 234px); }
     #supportQr{ top: max(84px, 9vh); bottom: auto; right: 16px; }
   }
   @media (max-width: 900px){
@@ -762,6 +773,7 @@
     #hint{ display:none; } /* Tastenkürzel sind auf kleinen Fenstern/Touch kaum relevant und würden den QR-Code berühren */
   }
   @media (max-width: 480px){
+    #supportQrArrow{ display:none; } /* sonst Überlappung mit den Bars-Buttons */
     input[type=range]{ width: 64px; }
     #app{ gap: 10px; }
   }
@@ -1184,7 +1196,8 @@
 
   <div id="supportQr">
     <div id="supportQrText">Unterstütze uns und scanne den QR-Code</div>
-    <img id="supportQrImg" src="qr-support.png?v=paypal" alt="QR-Code zur Unterstützung von RAPCOUCH">
+    <svg id="supportQrArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v10h5l-9 10-9-10h5z"/></svg>
+    <img id="supportQrImg" src="qr-support.png?v=couch" alt="QR-Code zur Unterstützung von RAPCOUCH">
   </div>
 
 <script src="firebase-config.js"></script>
