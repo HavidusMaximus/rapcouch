@@ -1,7 +1,6 @@
 # Lädt die Seite bei jedem Push auf main automatisch per FTP auf das
 # OVH-Webhosting (rapcou.ch). Benötigte Secrets (Settings -> Secrets and
 # variables -> Actions):
-#   FTP_SERVER    z. B. ftp.clusterXXX.hosting.ovh.net
 #   FTP_USERNAME  FTP-Login aus dem OVH-Kundencenter
 #   FTP_PASSWORD  FTP-Passwort
 
@@ -36,7 +35,7 @@ jobs:
       - name: Per FTP hochladen
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ftp.cluster129.hosting.ovh.net
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
