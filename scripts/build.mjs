@@ -36,6 +36,9 @@ async function main() {
     const ext = extname(f);
     if (ext === '.html') {
       const html = await readFile(src, 'utf8');
+      // Schutz: Impressum/Datenschutz nie mit Platzhaltern veröffentlichen.
+      const open = html.match(/\{\{[A-Z_]+\}\}/g);
+      if (open) throw new Error(`${f} enthält noch Platzhalter: ${[...new Set(open)].join(', ')}`);
       const out = await minifyHtml(html, {
         collapseWhitespace: true,
         conservativeCollapse: true,

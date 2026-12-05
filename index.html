@@ -68,6 +68,12 @@
   #app.fs #igHandle{ font-size: 20px; color: var(--accent); }
   #app.fs.fs-idle .brand{ font-size: 42px; }
   #app.fs.fs-idle #igHandle{ font-size: 25px; }
+  /* Impressum/Datenschutz: klein unter dem Handle, im Beamer-Modus bei Mausstillstand weg */
+  #legalLinks{ display:block; margin-top:4px; font-family:Arial,sans-serif; font-weight:400; font-size:11px; letter-spacing:.04em; }
+  #legalLinks a{ color: var(--fg-dim); text-decoration:none; opacity:.8; }
+  #legalLinks a:hover{ color: var(--accent); opacity:1; }
+  #app.fs.fs-fading #legalLinks{ opacity:0; pointer-events:none; transition: opacity 0.3s ease; }
+  #app.fs.fs-idle #legalLinks{ display:none; }
 
   iconbtn, .iconbtn{
     display:flex; align-items:center; justify-content:center;
@@ -834,7 +840,7 @@
 <body>
 <div id="app">
   <div id="topbar">
-    <div class="brand">RAP<b>COUCH</b><br><span id="igHandle">@rap.couch<span id="audLink"></span></span></div>
+    <div class="brand">RAP<b>COUCH</b><br><span id="igHandle">@rap.couch<span id="audLink"></span></span><span id="legalLinks"><a href="/impressum" target="_blank" rel="noopener">Impressum</a> · <a href="/datenschutz" target="_blank" rel="noopener">Datenschutz</a></span></div>
     <div id="topbarRight">
       <div class="iconbtn" id="audBtn" title="Publikum: Wörter per Handy einreichen lassen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M12 8.5v4M10 10.5h4"/></svg>
