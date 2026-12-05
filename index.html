@@ -753,6 +753,9 @@
   #supportQrArrow{
     width:28%; height:auto; display:block; fill:#F5BD16;
     animation: supportNudge 5s ease-in-out infinite;
+    /* Platz für den Stupser nach unten, damit der Pfeil nie in den Code ragt */
+    margin-bottom: calc(var(--qr) * 0.1);
+    position:relative; z-index:1;
   }
   @keyframes supportNudge{
     0%, 55%, 100%{ transform: translateY(0) scale(1); }
