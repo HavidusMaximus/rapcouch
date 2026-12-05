@@ -3,10 +3,13 @@
 Options -Indexes
 RewriteEngine On
 
-# Immer HTTPS und ohne www
-RewriteCond %{HTTPS} off [OR]
+# Ohne www. HTTPS-Zwang vorübergehend aus, bis OVH das Zertifikat ausliefert.
+# Danach wieder aktivieren:
+#   RewriteCond %{HTTPS} off [OR]
+#   RewriteCond %{HTTP_HOST} ^www\. [NC]
+#   RewriteRule ^ https://rapcou.ch%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://rapcou.ch%{REQUEST_URI} [R=301,L]
+RewriteRule ^ http://rapcou.ch%{REQUEST_URI} [R=302,L]
 
 # Adressen ohne .html erlauben, z. B. rapcou.ch/mitmachen -> mitmachen.html
 RewriteCond %{REQUEST_FILENAME} !-f

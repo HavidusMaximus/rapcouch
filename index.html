@@ -3505,7 +3505,7 @@ function audRender(){
   // Unterstützer- und Mitmach-Code (Dreh-Animation, siehe #qrFlip).
   if (aud.open && !$aud('audienceQrCode').firstChild){
     // Schmale Ruhezone (2 Module): reicht auf dem weißen Feld und passt optisch zum Unterstützer-QR.
-    $aud('audienceQrCode').innerHTML = audQrSvg('https://' + AUDIENCE_CONFIG.shortLink.replace(/^https?:\/\//, ''), 2);
+    $aud('audienceQrCode').innerHTML = audQrSvg((AUDIENCE_CONFIG.protocol || 'https') + '://' + AUDIENCE_CONFIG.shortLink.replace(/^https?:\/\//, ''), 2);
     // Adresse darf nur am Schrägstrich umbrechen
     const u = $aud('audienceQrUrl'); u.textContent = '';
     AUDIENCE_CONFIG.shortLink.split('/').forEach((part, i, all) => {
@@ -3558,7 +3558,7 @@ function audFitInviteLink(){
 }
 function audFillInvite(){
   $aud('inviteLink').textContent = AUDIENCE_CONFIG.shortLink;
-  $aud('inviteQr').innerHTML = audQrSvg('https://' + AUDIENCE_CONFIG.shortLink.replace(/^https?:\/\//, ''));
+  $aud('inviteQr').innerHTML = audQrSvg((AUDIENCE_CONFIG.protocol || 'https') + '://' + AUDIENCE_CONFIG.shortLink.replace(/^https?:\/\//, ''));
   audFitInviteLink();
 }
 window.addEventListener('resize', () => { if (audInviteOpen()) audFitInviteLink(); });
