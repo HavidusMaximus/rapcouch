@@ -3543,13 +3543,37 @@ function qrFlipSet(on){
 }
 
 function audQrSvg(text, quiet){
-  const qr = qrcode(0, 'M');
+  // Gleicher Stil wie der Unterstützer-QR (qr-support.png): runde Punkte,
+  // abgerundete Ecken-Marker und die gelbe Couch in der Mitte.
+  // Fehlerkorrektur H, damit das Logo in der Mitte das Scannen nicht stört.
+  const qr = qrcode(0, 'H');
   qr.addData(text);
   qr.make();
   const n = qr.getModuleCount(), q = quiet == null ? 4 : quiet; // Standard: 4 Module Ruhezone
-  let d = '';
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + q} ${r + q}h1v1h-1z`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  const size = n + 2 * q;
+  // Logo-Feld in der Mitte (Seitenverhältnis wie die Couch-Plakette 200:134)
+  const lw = Math.round(n * 0.3) | 1, lh = Math.max(3, Math.round(lw * 0.67));
+  const lx = (n - lw) / 2, ly = (n - lh) / 2;
+  const inFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+  const inLogo = (r, c) => c + 1 > lx - 0.5 && c < lx + lw + 0.5 && r + 1 > ly - 0.5 && r < ly + lh + 0.5;
+  let dots = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++){
+    if (!qr.isDark(r, c) || inFinder(r, c) || inLogo(r, c)) continue;
+    dots += `M${c + q + 0.5 - 0.44} ${r + q + 0.5}a.44 .44 0 1 0 .88 0a.44 .44 0 1 0 -.88 0`;
+  }
+  const finder = (x, y) =>
+    `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="1.9" fill="none" stroke="#111" stroke-width="1"/>` +
+    `<rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="0.9" fill="#111"/>`;
+  const bx = lx + q, by = ly + q, br = Math.min(lw, lh) * 0.18;
+  const clip = 'qrLogoClip' + (audQrSvg.n = (audQrSvg.n || 0) + 1); // eindeutige ID je Code
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">` +
+    `<defs><clipPath id="${clip}"><rect x="${bx}" y="${by}" width="${lw}" height="${lh}" rx="${br}"/></clipPath></defs>` +
+    `<rect width="100%" height="100%" fill="#fff"/>` +
+    `<path d="${dots}" fill="#111"/>` +
+    finder(q, q) + finder(q + n - 7, q) + finder(q, q + n - 7) +
+    `<rect x="${bx}" y="${by}" width="${lw}" height="${lh}" rx="${br}" fill="#F3BC16"/>` +
+    `<image href="qr-couch.png" x="${bx}" y="${by}" width="${lw}" height="${lh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})"/>` +
+    `</svg>`;
 }
 function audFitInviteLink(){
   // Die Adresse soll nie mitten im Wort umbrechen (schlecht abzutippen):

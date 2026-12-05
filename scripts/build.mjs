@@ -14,7 +14,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = join(ROOT, 'dist');
 
 // Nur diese Dateien kommen auf den Server (keine Tests, Regeln, Notizen usw.).
-const ASSETS = ['.htaccess', 'qr-support.png'];
+const ASSETS = ['.htaccess', 'qr-support.png', 'qr-couch.png'];
 
 const terserOptions = {
   ecma: 2020,
