@@ -8,11 +8,10 @@ const AUDIENCE_CONFIG = {
   // Publikum keinen Code eingeben, nur die kurze Adresse.
   event: 'live',
 
-  // Kurzlink, der auf dem Beamer angezeigt wird (ohne https://). Er muss bei
-  // is.gd (oder einem anderen Kurzlink-Dienst) auf die Adresse von
-  // mitmachen.html zeigen – die exakte Ziel-Adresse zeigt dir das
-  // Publikum-Fenster in der Hauptseite zum Kopieren an.
-  shortLink: 'is.gd/rapcouch',
+  // Adresse, die auf dem Beamer angezeigt wird (ohne https://). Seit der
+  // eigenen Domain rapcou.ch zeigt sie direkt auf mitmachen.html
+  // (GitHub Pages liefert /mitmachen ohne .html aus) – kein Kurzlink-Dienst nötig.
+  shortLink: 'rapcou.ch/mitmachen',
 
   minLength: 2,
   maxLength: 24,
