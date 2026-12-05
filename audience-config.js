@@ -12,6 +12,9 @@ const AUDIENCE_CONFIG = {
   // eigenen Domain rapcou.ch zeigt sie direkt auf mitmachen.html
   // (GitHub Pages liefert /mitmachen ohne .html aus) – kein Kurzlink-Dienst nötig.
   shortLink: 'rapcou.ch/mitmachen',
+  // Protokoll für die QR-Codes. Solange OVH das SSL-Zertifikat nicht ausliefert: 'http'.
+  // Sobald https://rapcou.ch ohne Warnung lädt, wieder auf 'https' stellen.
+  protocol: 'http',
 
   minLength: 2,
   maxLength: 24,
