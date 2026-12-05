@@ -764,6 +764,7 @@
   #audienceQr{
     position:fixed; left:4vw; bottom:5vh; z-index:5;
     display:none; flex-direction:column; align-items:flex-start; gap:6px;
+    width: var(--qr);
     pointer-events:none;
   }
   body.aud-open #audienceQr{ display:flex; }
@@ -772,6 +773,8 @@
     font-size: max(8px, calc(var(--qr) * 0.085)); font-weight:700; letter-spacing:0.08em;
     color: var(--fg); text-transform:uppercase; white-space:nowrap;
   }
+  #audienceQrArrow{ width:28%; height:auto; display:block; align-self:center; fill:#F5BD16; animation: supportNudge 5s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce){ #audienceQrArrow{ animation:none; } }
   #audienceQrCode{ width: var(--qr); aspect-ratio:1; display:block; border-radius:8px; overflow:hidden; }
   #audienceQrCode svg{ display:block; width:100%; height:100%; }
   #audienceQrLink{
@@ -794,7 +797,7 @@
     #hint{ display:none; } /* Tastenkürzel sind auf kleinen Fenstern/Touch kaum relevant und würden den QR-Code berühren */
   }
   @media (max-width: 480px){
-    #supportQrArrow{ display:none; } /* sonst Überlappung mit den Bars-Buttons */
+    #supportQrArrow, #audienceQrArrow{ display:none; } /* sonst Überlappung mit den Bars-Buttons */
     input[type=range]{ width: 64px; }
     #app{ gap: 10px; }
   }
@@ -1217,8 +1220,9 @@
 
   <div id="audienceQr" aria-hidden="true">
     <div id="audienceQrText">Scan &amp; schick dein Wort</div>
-    <div id="audienceQrCode"></div>
     <div id="audienceQrLink"><small>oder mach hier mit:</small><span id="audienceQrUrl"></span></div>
+    <svg id="audienceQrArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v10h5l-9 10-9-10h5z"/></svg>
+    <div id="audienceQrCode"></div>
   </div>
 
   <div id="supportQr">
@@ -3502,17 +3506,18 @@ function audRender(){
   // Mitmach-Box unten links: QR-Code plus große Adresse, nur solange die Annahme offen ist.
   document.body.classList.toggle('aud-open', !!aud.open);
   if (aud.open && !$aud('audienceQrCode').firstChild){
-    $aud('audienceQrCode').innerHTML = audQrSvg('https://' + AUDIENCE_CONFIG.shortLink.replace(/^https?:\/\//, ''));
+    // Schmale Ruhezone (2 Module): reicht auf dem weißen Feld und passt optisch zum Unterstützer-QR.
+    $aud('audienceQrCode').innerHTML = audQrSvg('https://' + AUDIENCE_CONFIG.shortLink.replace(/^https?:\/\//, ''), 2);
     $aud('audienceQrUrl').textContent = AUDIENCE_CONFIG.shortLink;
   }
   if ($aud('inviteOverlay').classList.contains('open')) audFillInvite();
 }
 
-function audQrSvg(text){
+function audQrSvg(text, quiet){
   const qr = qrcode(0, 'M');
   qr.addData(text);
   qr.make();
-  const n = qr.getModuleCount(), q = 4; // 4 Module Ruhezone, wie vom Standard gefordert
+  const n = qr.getModuleCount(), q = quiet == null ? 4 : quiet; // Standard: 4 Module Ruhezone
   let d = '';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + q} ${r + q}h1v1h-1z`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
