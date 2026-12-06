@@ -809,7 +809,18 @@
     #supportQrText .qrTxtLead{ display:none; } /* Handy: nur die Adresse, sonst zu hoch */
     #supportQrText .qrTxtAud b{ margin-top:0; }
     input[type=range]{ width: 64px; }
-    #app{ gap: 10px; }
+    #app{ gap: 10px; padding-bottom: 36px; } /* unten Platz für Impressum/Datenschutz, damit sie die Knöpfe nicht berühren */
+    /* Handy: QR-Code liegt in der Reihe der Bedienknöpfe (rechts daneben) statt über Buttons und Wort.
+       Der Hinweistext entfällt hier, weil er sonst in die Bars-Buttons ragt. */
+    #supportQr{ right:24px; bottom:36px; width:64px; }
+    #supportQrText{ display:none !important; }
+    #controls{ padding-right:80px; gap:10px; }
+    /* Kategorien als wischbare Zeile statt 5 Zeilen Höhe, sonst schrumpft die Wortfläche auf 0 */
+    #categoryRow{ margin:0 -24px; }
+    #categoryChips{ flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; max-width:none; width:100%; padding:2px 24px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    #categoryChips::-webkit-scrollbar{ display:none; }
+    #categoryChips .chip{ flex:0 0 auto; }
+    #stage{ min-height:110px; }
   }
   @media (max-height: 560px){
     #app{ gap: 8px; padding: 10px 20px 14px; }
